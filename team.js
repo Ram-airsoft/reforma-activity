@@ -8,6 +8,9 @@ const receivedToken = fragment.get('access');
 
 if (fragment.has('access')) history.replaceState(null, '', location.pathname);
 const validFormat = value => /^[a-zA-Z0-9_-]{43}$/.test(value ?? '');
+window.addEventListener('hashchange', () => {
+  if (new URLSearchParams(location.hash.slice(1)).has('access')) location.reload();
+});
 let token = validFormat(receivedToken) ? receivedToken : null;
 try {
   if (token) sessionStorage.setItem(storageKey, token);
